@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiếng Anh 8 · Unit 5 | Bài luyện 15 phút</title>
+<style>
+:root{color-scheme:light;--ink:#1e302b;--muted:#52645d;--green:#164b3d;--pale:#f1f6f2;--line:#d6e0d9;--paper:#fff;--gold:#f6e7bc;--red:#a2262d}
+*{box-sizing:border-box}body{margin:0;background:var(--pale);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}button,textarea{font:inherit}button{cursor:pointer}button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #aa6307;outline-offset:3px}
+header{background:var(--green);color:white;padding:2rem max(1.15rem,calc((100vw - 760px)/2)) 2.2rem;border-bottom:5px solid #d8ae5d}.kicker{color:var(--gold);font-size:.86rem;font-weight:700;letter-spacing:.08em}.kicker,p{margin:0}h1,h2{font-family:Georgia,serif}h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.07;margin:.35rem 0 .55rem}header p:last-child{color:#e2ede7}
+main{max-width:800px;margin:auto;padding:1rem 1rem 3rem}.progress{display:flex;align-items:center;gap:1rem;margin:.5rem 0 1rem;color:var(--muted);font-weight:650;font-size:.9rem}.progress progress{flex:1;min-width:0;accent-color:var(--green)}.section,#summary{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(.9rem,3vw,1.55rem);margin-bottom:1rem}h2{margin:0;font-size:1.6rem}h3{font-size:1rem;color:var(--green);margin:1.4rem 0 .2rem}.section p{color:var(--muted)}fieldset{border:0;min-width:0;margin:0;padding:.9rem 0;border-bottom:1px solid var(--line)}fieldset:last-child{border:0}legend{float:left;width:100%;font-weight:650;margin-bottom:.45rem}legend+*{clear:both}.options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem}.options label{display:flex;align-items:center;gap:.35rem;border:1px solid var(--line);border-radius:8px;padding:.45rem .42rem;cursor:pointer;overflow-wrap:anywhere}.options input{accent-color:var(--green);margin:0;flex-shrink:0}.options label:has(input:checked){background:#e5f0e9;border-color:var(--green)}.letter{font-weight:700;color:var(--green)}u{text-underline-offset:.18em;text-decoration-thickness:1.5px}textarea{width:100%;min-height:3.4rem;resize:vertical;border:1px solid #a9b9af;border-radius:8px;padding:.55rem;color:var(--ink);background:white}.actions{display:flex;gap:.6rem;flex-wrap:wrap}button{border:1px solid var(--green);border-radius:8px;padding:.65rem 1rem;background:var(--green);color:white;font-weight:700}button.secondary{background:white;color:var(--green)}button:disabled{opacity:.6;cursor:default}.feedback{margin-top:.5rem!important;font-size:.92rem}.good{color:var(--green)!important}.bad,#message{color:var(--red)!important}#message{margin:.6rem 0;font-weight:600}#summary{border:2px solid var(--green);scroll-margin-top:.6rem}#summary p{margin:.4rem 0}[hidden]{display:none!important}
+.share-result{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--line)}.share-result label{display:block;font-weight:650;margin-bottom:.25rem}.share-result input{display:block;width:100%;max-width:24rem;border:1px solid #a9b9af;border-radius:8px;padding:.55rem;margin-bottom:.65rem;font:inherit}.share-result textarea{min-height:9rem;margin-top:.5rem}
+@media(max-width:620px){.options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+<p class="kicker">TIẾNG ANH 8 GLOBAL SUCCESS</p>
+<h1>Our Customs and Traditions</h1>
+<p>Unit 5 · Bài luyện 15 phút · Thang điểm 10</p>
+</header>
+<main>
+<div class="progress"><span id="count">Đã làm 0/20 câu</span><progress id="progress" value="0" max="20" aria-labelledby="count"></progress></div>
+<section id="summary" tabindex="-1" hidden aria-labelledby="result-heading">
+<h2 id="result-heading">Kết quả</h2>
+<p id="score"></p>
+<div class="share-result">
+<label for="student-name">Họ và tên học sinh</label>
+<input id="student-name" type="text" maxlength="100" autocomplete="name">
+<button type="button" id="copy-result">Sao chép kết quả gửi cô</button>
+<p id="copy-status" role="status">Dán kết quả vào tin nhắn gửi cô trước khi làm lại.</p>
+<textarea id="result-text" aria-label="Nội dung kết quả gửi cô" readonly hidden></textarea>
+</div>
+</section>
+<form id="quiz" novalidate>
+<section class="section" aria-labelledby="part-a">
+<h2 id="part-a">Language (10 points)</h2>
+<div id="language"></div>
+</section>
+<div class="actions">
+<button type="submit" id="submit">Nộp bài</button>
+<button type="button" class="secondary" id="retry" hidden>Làm lại</button>
+</div>
+<p id="message" role="alert"></p>
+</form>
+</main>
+<script>
+const sections = [
+  {title: "I. Choose the word whose underlined part is pronounced differently.", questions: [
+    [["so<u>n</u>g","ki<u>n</u>g","te<u>n</u>","ri<u>n</u>g"],2,"ten có /n/. Ba từ còn lại có /ŋ/."],
+    [["wi<u>n</u>","lo<u>n</u>g","su<u>n</u>","fa<u>n</u>"],1,"long có /ŋ/. Ba từ còn lại có /n/."],
+    [["tha<u>n</u>k","pi<u>n</u>k","ba<u>n</u>k","lu<u>n</u>ch"],3,"lunch có /n/. Chữ n trước âm /k/ trong ba từ kia được đọc là /ŋ/."]
+  ]},
+  {title: "II. Choose the word with a different stress pattern.", questions: [
+    [["custom","parade","worship","lantern"],1,"parade nhấn âm 2. Các từ còn lại nhấn âm 1."],
+    [["tradition","performance","festival","procession"],2,"festival nhấn âm 1. Các từ còn lại nhấn âm 2."],
+    [["celebrate","decorate","organise","remember"],3,"remember nhấn âm 2. Các từ còn lại nhấn âm 1."]
+  ]},
+  {title: "III. Choose the best answer to complete each sentence.", questions: [
+    [["wedding ceremony","family reunion","sports competition","school trip"],1,"family reunion = buổi sum họp gia đình.","All our relatives come home for a ______ at Tet."],
+    [["costumes","fireworks","wishes","offerings"],3,"food offerings = đồ ăn dùng làm lễ vật.","They place bowls of fruit and rice on the altar as food ______."],
+    [["custom","guest","lantern","parade"],0,"custom = phong tục. Câu nói về một việc gia đình thường làm vào dịp Tết.","In our family, it is a ______ to visit our grandparents on the first day of Tet."],
+    [["take off","look after","take part in","turn off"],2,"take part in = tham gia.","Would you like to ______ the tug-of-war contest at the village festival?"],
+    [["release","greet","wear","wrap"],0,"release lanterns = thả đèn.","Visitors ______ paper lanterns onto the river after dark."],
+    [["preserve","borrow","lose","break"],0,"preserve = gìn giữ.","Teaching children traditional dances helps ______ local culture."],
+    [["a","an","the","Ø"],1,"Dùng an trước old vì từ này bắt đầu bằng một nguyên âm trong phát âm.","We visited ______ old pagoda during the spring festival."],
+    [["an","the","Ø","a"],3,"Dùng a trước unique vì unique bắt đầu bằng âm /j/.","Our class learned about ______ unique custom from a village in central Viet Nam."],
+    [["Ø","a","the","an"],2,"Dùng the vì màn múa lân đã được nhắc đến ở câu trước.","We saw a lion dance and a drum show. ______ lion dance took place in the main square."],
+    [["Ø","a","an","the"],0,"Dùng Ø trước danh từ số nhiều lanterns khi nói chung.","______ lanterns come in many shapes and colours."],
+    [["a","the","an","Ø"],3,"Dùng Ø trong cụm have breakfast khi nói về bữa sáng thông thường.","On festival day, we usually have ______ breakfast at seven."],
+    [["the / Ø","an / a","a / the","Ø / an"],2,"Dùng a khi nhắc chiếc đèn lần đầu và the khi nhắc lại chính chiếc đèn ấy.","Mai bought ______ lantern at the fair. She hung ______ lantern by the door."]
+  ]},
+  {title: "IV. Choose the underlined part that contains an error.", questions: [
+    [["Lan","an","paper lantern","yesterday"],1,"Sửa an thành a vì paper bắt đầu bằng âm /p/.","<u>Lan</u><sup>A</sup> bought <u>an</u><sup>B</sup> <u>paper lantern</u><sup>C</sup> at the fair <u>yesterday</u><sup>D</sup>."],
+    [["In general","a customs","bring","people"],1,"Bỏ a vì customs là danh từ số nhiều dùng theo nghĩa chung.","<u>In general</u><sup>A</sup>, <u>a customs</u><sup>B</sup> and traditions <u>bring</u><sup>C</sup> <u>people</u><sup>D</sup> together."]
+  ]}
+];
+
+const form = document.querySelector("#quiz");
+const language = document.querySelector("#language");
+const summary = document.querySelector("#summary");
+const message = document.querySelector("#message");
+const submit = document.querySelector("#submit");
+const retry = document.querySelector("#retry");
+const multipleChoice = [];
+const letters = "ABCD";
+const studentName = document.querySelector("#student-name");
+const copyStatus = document.querySelector("#copy-status");
+const resultText = document.querySelector("#result-text");
+const shareHint = copyStatus.textContent;
+let resultDetails = "";
+const plainText = html => html.replace(/<sup>.*?<\/sup>|<[^>]*>/g, "");
+
+for (const section of sections) {
+  const block = document.createElement("section");
+  const heading = document.createElement("h3");
+  heading.textContent = section.title + (section.title.startsWith("III.") ? " Ø = no article." : "");
+  block.append(heading);
+  for (const [choices, key, explanation, prompt] of section.questions) {
+    const number = multipleChoice.length + 1;
+    const row = document.createElement("fieldset");
+    row.innerHTML = `<legend>${number}. ${prompt || ""}</legend><div class="options"></div><p class="feedback" hidden></p>`;
+    const options = row.querySelector(".options");
+    choices.forEach((choice, index) => {
+      const label = document.createElement("label");
+      label.innerHTML = `<input type="radio" name="q${number}" value="${index}"><span><span class="letter">${letters[index]}.</span> ${choice}</span>`;
+      options.append(label);
+    });
+    block.append(row);
+    multipleChoice.push({row, number, key, explanation, choices, prompt});
+  }
+  language.append(block);
+}
+
+function updateProgress() {
+  const count = multipleChoice.filter(({row}) => row.querySelector("input:checked")).length;
+  document.querySelector("#progress").value = count;
+  document.querySelector("#count").textContent = `Đã làm ${count}/${multipleChoice.length} câu`;
+}
+
+function feedback(row, description, status) {
+  const note = row.querySelector(".feedback");
+  note.textContent = description;
+  note.className = "feedback " + status;
+  note.hidden = false;
+}
+
+form.addEventListener("input", () => {
+  updateProgress();
+  message.textContent = "";
+});
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  if (submit.disabled) return;
+  const missingChoice = multipleChoice.find(({row}) => !row.querySelector("input:checked"));
+  const missing = missingChoice?.row.querySelector("input");
+  if (missing) {
+    message.textContent = "Em còn câu chưa làm. Hãy hoàn thành tất cả các câu trước khi nộp.";
+    missing.focus();
+    return;
+  }
+  let correct = 0;
+  const mistakes = [];
+  multipleChoice.forEach(({row, number, key, explanation, choices, prompt}) => {
+    const selected = Number(row.querySelector("input:checked").value);
+    const isCorrect = selected === key;
+    if (isCorrect) {
+      correct++;
+    } else {
+      const chosen = letters[selected] + ". " + plainText(choices[selected]);
+      const answer = letters[key] + ". " + plainText(choices[key]);
+      const question = prompt ? " · " + plainText(prompt) : "";
+      mistakes.push(`Câu ${number}${question}\n  Em chọn · ${chosen}\n  Đáp án · ${answer}`);
+    }
+    feedback(row, `${isCorrect ? "Đúng." : "Đáp án " + letters[key] + "."} ${explanation}`, isCorrect ? "good" : "bad");
+    row.disabled = true;
+  });
+  const points = (correct * 10 / multipleChoice.length).toLocaleString("vi-VN");
+  const choiceScore = `${points}/10 điểm · ${correct}/${multipleChoice.length} câu đúng`;
+  document.querySelector("#score").textContent = choiceScore;
+  resultDetails = [
+    choiceScore,
+    "",
+    "TRẮC NGHIỆM SAI",
+    mistakes.join("\n") || "Đúng tất cả các câu trắc nghiệm."
+  ].join("\n");
+  summary.hidden = false;
+  summary.focus();
+  submit.disabled = true;
+  retry.hidden = false;
+});
+
+studentName.addEventListener("input", () => {
+  copyStatus.textContent = shareHint;
+  resultText.hidden = true;
+});
+document.querySelector("#copy-result").addEventListener("click", async () => {
+  const name = studentName.value.trim();
+  if (!name) {
+    copyStatus.textContent = "Em nhập họ và tên trước khi sao chép.";
+    studentName.focus();
+    return;
+  }
+  const report = "TIẾNG ANH 8 · UNIT 5 · " + name + "\n" + resultDetails;
+  try {
+    await navigator.clipboard.writeText(report);
+    if (summary.hidden || studentName.value.trim() !== name) return;
+    resultText.hidden = true;
+    copyStatus.textContent = "Đã sao chép. Em dán kết quả vào tin nhắn gửi cô.";
+  } catch {
+    if (summary.hidden || studentName.value.trim() !== name) return;
+    resultText.value = report;
+    resultText.hidden = false;
+    resultText.focus();
+    resultText.select();
+    copyStatus.textContent = "Em hãy sao chép nội dung trong ô bên dưới rồi gửi cho cô.";
+  }
+});
+
+retry.addEventListener("click", () => {
+  form.reset();
+  multipleChoice.forEach(({row}) => { row.disabled = false; });
+  document.querySelectorAll(".feedback").forEach(note => { note.hidden = true; });
+  summary.hidden = true;
+  resultDetails = "";
+  resultText.hidden = true;
+  resultText.value = "";
+  copyStatus.textContent = shareHint;
+  retry.hidden = true;
+  submit.disabled = false;
+  message.textContent = "";
+  updateProgress();
+  form.querySelector("input").focus();
+});
+</script>
+</body>
+</html>
